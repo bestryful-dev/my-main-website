@@ -19,10 +19,10 @@ export default function Pricing() {
       className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="text-center">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-          {t({ en: "Transparent Sana'a Pricing", ar: "الباقات والأسعار التنافسية" })}
-        </p>
-        <h2 className="font-heading mt-2 text-3xl font-bold text-slate-900 sm:text-5xl dark:text-white">
+        <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+          03 / {t({ en: "TRANSPARENT PACKAGES", ar: "الباقات والأسعار التنافسية" })}
+        </span>
+        <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
           {t({
             en: "Clear packages tailored to your budget.",
             ar: "باقات واضحة تناسب كل مشروع وميزانية.",
@@ -35,11 +35,11 @@ export default function Pricing() {
           })}
         </p>
 
-        {/* Category Tabs */}
+        {/* Segmented Pill Tabs */}
         <div
           role="tablist"
           aria-label={t({ en: "Pricing categories", ar: "فئات الباقات" })}
-          className="mt-8 inline-flex flex-wrap justify-center gap-2 rounded-2xl border border-slate-900/10 bg-white p-1.5 dark:border-white/10 dark:bg-[#0E131D]"
+          className="mt-8 inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-slate-900/10 bg-slate-900/[0.03] p-1.5 dark:border-white/10 dark:bg-white/[0.03]"
         >
           {PRICING_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -50,10 +50,10 @@ export default function Pricing() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:px-5 sm:text-sm ${
+                className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:text-sm ${
                   active
-                    ? "bg-[#2563EB] text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                    ? "bg-white text-slate-950 shadow-xs dark:bg-[#1C1C22] dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 {t(tab.label)}
@@ -85,10 +85,8 @@ export default function Pricing() {
             return (
               <article
                 key={plan.id}
-                className={`relative flex flex-col justify-between rounded-3xl border p-6 sm:p-7 ${
-                  plan.popular
-                    ? "border-[#2563EB] bg-white shadow-xl shadow-[#2563EB]/10 dark:bg-[#0E131D] dark:shadow-[#2563EB]/10"
-                    : "border-slate-900/10 bg-white dark:border-white/10 dark:bg-[#0E131D]"
+                className={`studio-card relative flex flex-col justify-between rounded-3xl p-6 sm:p-7 ${
+                  plan.popular ? "ring-1 ring-[#2563EB]/70" : ""
                 }`}
               >
                 {plan.popular && (

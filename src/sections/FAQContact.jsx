@@ -3,56 +3,97 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Check,
+  Clock,
   Copy,
   EnvelopeSimple,
   MapPin,
   Minus,
   PaperPlaneTilt,
+  Phone,
   Plus,
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
-import { buildWhatsAppLink, COMPANY, FAQS } from "../data/companyData";
+import {
+  BRIEF_OPTIONS,
+  buildWhatsAppLink,
+  COMPANY,
+  FAQS,
+} from "../data/companyData";
 
 export default function FAQContact() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const reduceMotion = useReducedMotion();
+
   const [openFaq, setOpenFaq] = useState(0);
+  const [selectedType, setSelectedType] = useState("store");
+  const [selectedBudget, setSelectedBudget] = useState("180-350");
+  const [selectedAddons, setSelectedAddons] = useState([]);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [waHint, setWaHint] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (value, field) => {
     try {
-      await navigator.clipboard.writeText(COMPANY.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 1800);
     } catch {
-      window.location.href = `mailto:${COMPANY.email}`;
+      if (field === "email") window.location.href = `mailto:${value}`;
     }
   };
 
-  const handleWhatsApp = () => {
-    if (!message.trim()) {
-      setWaHint(true);
-      document.getElementById("company-message")?.focus();
-      return;
+  const toggleAddon = (id) => {
+    setSelectedAddons((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const composeBrief = () => {
+    const typeObj = BRIEF_OPTIONS.types.find((item) => item.id === selectedType);
+    const budgetObj = BRIEF_OPTIONS.budgets.find((item) => item.id === selectedBudget);
+    const addonLabels = BRIEF_OPTIONS.addons
+      .filter((item) => selectedAddons.includes(item.id))
+      .map((item) => item[lang] || item.en);
+
+    if (lang === "ar") {
+      return [
+        "مرحباً Bestryful Soft، أرغب في بدء مشروع جديد:",
+        name.trim() ? `• الاسم / النشاط: ${name.trim()}` : null,
+        typeObj ? `• نوع المشروع: ${typeObj.ar}` : null,
+        budgetObj ? `• الميزانية التقديرية: ${budgetObj.ar}` : null,
+        addonLabels.length ? `• إضافات مطلوبة: ${addonLabels.join("، ")}` : null,
+        message.trim() ? `• تفاصيل إضافية: ${message.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
     }
-    setWaHint(false);
-    const text = [name ? `Name: ${name}` : null, message.trim()]
+
+    return [
+      "Hello Bestryful Soft, I'd like to start a new project:",
+      name.trim() ? `• Name / Business: ${name.trim()}` : null,
+      typeObj ? `• Project Type: ${typeObj.en}` : null,
+      budgetObj ? `• Budget Range: ${budgetObj.en}` : null,
+      addonLabels.length ? `• Add-ons: ${addonLabels.join(", ")}` : null,
+      message.trim() ? `• Notes: ${message.trim()}` : null,
+    ]
       .filter(Boolean)
-      .join("\n\n");
-    window.open(buildWhatsAppLink(text), "_blank", "noopener,noreferrer");
+      .join("\n");
+  };
+
+  const handleWhatsApp = () => {
+    window.open(buildWhatsAppLink(composeBrief()), "_blank", "noopener,noreferrer");
   };
 
   const handleEmailSubmit = (e) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      name ? `Inquiry from ${name} — Bestryful Soft` : "Project Inquiry — Bestryful Soft"
+      name.trim()
+        ? `Project Brief from ${name.trim()} — Bestryful Soft`
+        : "New Project Brief — Bestryful Soft"
     );
     window.location.href = `mailto:${COMPANY.email}?subject=${subject}&body=${encodeURIComponent(
-      message.trim()
+      composeBrief()
     )}`;
   };
 
@@ -64,18 +105,21 @@ export default function FAQContact() {
   );
 
   return (
-    <footer id="contact" className="mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pt-24">
+    <footer
+      id="contact"
+      className="mx-auto max-w-6xl px-4 pb-28 pt-16 sm:px-6 md:pb-14 sm:pt-24"
+    >
       <div className="grid gap-12 lg:grid-cols-12">
         {/* FAQ Column */}
-        <div className="lg:col-span-6">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-            {t({ en: "Common Questions", ar: "الأسئلة الشائعة" })}
-          </p>
-          <h2 className="font-heading mt-2 text-3xl font-bold text-slate-900 dark:text-white">
+        <div className="lg:col-span-5">
+          <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+            05 / {t({ en: "FAQ", ar: "الأسئلة الشائعة" })}
+          </span>
+          <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
             {t({ en: "Answers before you start.", ar: "إجابات واضحة قبل البدء." })}
           </h2>
 
-          <div className="mt-6 divide-y divide-slate-900/10 overflow-hidden rounded-2xl border border-slate-900/10 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-[#0E131D]">
+          <div className="studio-card mt-6 divide-y divide-slate-900/8 overflow-hidden rounded-2xl dark:divide-white/8">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -84,10 +128,10 @@ export default function FAQContact() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-semibold text-slate-900 sm:text-base dark:text-white"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-semibold text-slate-950 sm:text-base dark:text-white"
                   >
                     <span>{t(item.q)}</span>
-                    <span className="shrink-0 text-[#2563EB]">
+                    <span className="shrink-0 text-[#2563EB] dark:text-[#60A5FA]">
                       {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                     </span>
                   </button>
@@ -111,100 +155,221 @@ export default function FAQContact() {
               );
             })}
           </div>
-        </div>
 
-        {/* Contact Form Column */}
-        <div className="lg:col-span-6">
-          <div className="rounded-3xl border border-slate-900/10 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8 dark:border-white/10 dark:bg-[#0E131D] dark:shadow-black/40">
-            <h3 className="font-heading text-2xl font-bold text-slate-900 dark:text-white">
-              {t({ en: "Start your project today.", ar: "ابدأ مشروعك اليوم." })}
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              {t({
-                en: "Send your idea directly to WhatsApp or Email for a fast quote.",
-                ar: "أرسل فكرتك مباشرة عبر واتساب أو البريد الإلكتروني للحصول على عرض سعر سريع.",
-              })}
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin size={15} className="text-[#2563EB]" />
-                {t(COMPANY.location)}
+          {/* Direct Studio Contact Details */}
+          <div className="studio-card mt-5 rounded-2xl p-5">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                {t({
+                  en: "Available for new projects",
+                  ar: "متاحون لاستقبال مشاريع جديدة",
+                })}
               </span>
+              <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                <Clock size={14} />
+                {t({ en: "Sana'a Time", ar: "بتوقيت صنعاء" })}
+              </span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopy(COMPANY.whatsappDisplay, "phone")}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-900/10 bg-slate-50 px-3.5 font-mono text-xs text-slate-800 transition-colors hover:border-[#2563EB] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200"
+              >
+                <Phone size={14} className="text-[#2563EB]" />
+                <span dir="ltr">{COMPANY.whatsappDisplay}</span>
+                {copiedField === "phone" ? (
+                  <Check size={14} className="text-emerald-500" />
+                ) : (
+                  <Copy size={13} className="text-slate-400" />
+                )}
+              </button>
 
               <button
                 type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-slate-900/10 px-3 font-mono text-xs hover:border-[#2563EB] dark:border-white/10"
+                onClick={() => handleCopy(COMPANY.email, "email")}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-900/10 bg-slate-50 px-3.5 font-mono text-xs text-slate-800 transition-colors hover:border-[#2563EB] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200"
               >
-                {copied ? <Check size={14} className="text-[#2563EB]" /> : <Copy size={14} />}
-                <span>{COMPANY.email}</span>
+                <EnvelopeSimple size={14} className="text-[#2563EB]" />
+                <span dir="ltr">{COMPANY.email}</span>
+                {copiedField === "email" ? (
+                  <Check size={14} className="text-emerald-500" />
+                ) : (
+                  <Copy size={13} className="text-slate-400" />
+                )}
               </button>
             </div>
 
-            <form onSubmit={handleEmailSubmit} className="mt-6 space-y-4">
-              <div>
-                <label
-                  htmlFor="company-name"
-                  className="block text-xs font-semibold text-slate-600 dark:text-slate-300"
-                >
-                  {t({ en: "Your Name / Business", ar: "الاسم أو اسم الشركة" })}
-                </label>
-                <input
-                  id="company-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={t({ en: "e.g., Sana'a Clinic / Ahmed", ar: "مثال: متجر النخبة / أحمد" })}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-900/15 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none dark:border-white/15 dark:bg-[#07090F] dark:text-white"
-                />
-              </div>
+            <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <MapPin size={14} className="text-[#2563EB]" />
+              {t(COMPANY.location)}
+            </p>
+          </div>
+        </div>
 
+        {/* Interactive Project Brief Builder */}
+        <div className="lg:col-span-7">
+          <div className="studio-card rounded-3xl p-6 sm:p-8">
+            <h3 className="font-heading text-2xl font-bold text-slate-950 dark:text-white">
+              {t({
+                en: "Build your project brief in 15 seconds.",
+                ar: "جهّز ملخص مشروعك في 15 ثانية.",
+              })}
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+              {t({
+                en: "Tap what you need below and send it straight to WhatsApp or Email.",
+                ar: "اختر ما تحتاجه بالأسفل ثم أرسله مباشرة عبر واتساب أو البريد للحصول على عرض سعر.",
+              })}
+            </p>
+
+            <form onSubmit={handleEmailSubmit} className="mt-6 space-y-5">
+              {/* 1. Project Type Pills */}
               <div>
-                <label
-                  htmlFor="company-message"
-                  className="block text-xs font-semibold text-slate-600 dark:text-slate-300"
-                >
-                  {t({ en: "Project Details", ar: "تفاصيل المشروع المطلوب" })}
-                </label>
-                <textarea
-                  id="company-message"
-                  rows={4}
-                  required
-                  value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
-                    if (waHint) setWaHint(false);
-                  }}
-                  placeholder={t({
-                    en: "Tell us what you need (e.g. $150 Executive Portfolio, E-Commerce Store, Logo)...",
-                    ar: "اكتب ما تحتاجه (مثلاً: بورتفوليو 150$، متجر إلكتروني، موقع شركة، شعار)...",
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  {t({ en: "1. What are we building?", ar: "1. ما نوع المشروع؟" })}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {BRIEF_OPTIONS.types.map((item) => {
+                    const active = selectedType === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedType(item.id)}
+                        className={`min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition-all ${
+                          active
+                            ? "border-[#2563EB] bg-[#2563EB] text-white shadow-xs"
+                            : "border-slate-900/12 bg-slate-50 text-slate-700 hover:border-slate-900/25 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-white/25"
+                        }`}
+                      >
+                        {t(item)}
+                      </button>
+                    );
                   })}
-                  className="mt-1.5 w-full rounded-xl border border-slate-900/15 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none dark:border-white/15 dark:bg-[#07090F] dark:text-white"
-                />
-                {waHint && (
-                  <p className="mt-1.5 text-xs text-amber-500">
-                    {t({
-                      en: "Please write your project details above first.",
-                      ar: "يرجى كتابة تفاصيل المشروع أولاً.",
-                    })}
-                  </p>
-                )}
+                </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              {/* 2. Budget Range Pills */}
+              <div>
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  {t({ en: "2. Estimated Budget", ar: "2. الميزانية المتوقعة" })}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {BRIEF_OPTIONS.budgets.map((item) => {
+                    const active = selectedBudget === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedBudget(item.id)}
+                        className={`min-h-[44px] rounded-xl border px-3.5 font-mono text-xs font-semibold transition-all ${
+                          active
+                            ? "border-slate-950 bg-slate-950 text-white dark:border-white dark:bg-white dark:text-slate-950"
+                            : "border-slate-900/12 bg-slate-50 text-slate-700 hover:border-slate-900/25 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-white/25"
+                        }`}
+                      >
+                        {t(item)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. Optional Add-ons */}
+              <div>
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  {t({
+                    en: "3. Optional Extras (tap to include)",
+                    ar: "3. إضافات اختيارية (اضغط للتحديد)",
+                  })}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {BRIEF_OPTIONS.addons.map((item) => {
+                    const active = selectedAddons.includes(item.id);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleAddon(item.id)}
+                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-medium transition-all ${
+                          active
+                            ? "border-[#0EA5E9] bg-[#0EA5E9]/12 text-[#0284C7] dark:text-[#38BDF8]"
+                            : "border-slate-900/10 bg-transparent text-slate-600 hover:border-slate-900/25 dark:border-white/10 dark:text-slate-400 dark:hover:border-white/25"
+                        }`}
+                      >
+                        {active && <Check size={13} weight="bold" />}
+                        <span>{t(item)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Name + Optional Note */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="company-name"
+                    className="block text-xs font-semibold text-slate-600 dark:text-slate-300"
+                  >
+                    {t({ en: "Your Name / Business", ar: "الاسم أو اسم النشاط التجاري" })}
+                  </label>
+                  <input
+                    id="company-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={t({
+                      en: "e.g., Sana'a Clinic / Ahmed",
+                      ar: "مثال: متجر النخبة / أحمد",
+                    })}
+                    className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none dark:border-white/12 dark:bg-[#09090B] dark:text-white"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="company-message"
+                    className="block text-xs font-semibold text-slate-600 dark:text-slate-300"
+                  >
+                    {t({
+                      en: "Extra Notes (Optional)",
+                      ar: "ملاحظات إضافية (اختياري)",
+                    })}
+                  </label>
+                  <textarea
+                    id="company-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={t({
+                      en: "Any links, examples, or target launch date...",
+                      ar: "أي تفاصيل أخرى أو موعد إطلاق مفضل...",
+                    })}
+                    className="mt-1.5 w-full rounded-xl border border-slate-900/12 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none dark:border-white/12 dark:bg-[#09090B] dark:text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1">
                 <button
                   type="button"
                   onClick={handleWhatsApp}
-                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-sm font-bold text-[#07090F] transition-transform hover:scale-[1.01]"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-sm font-bold text-[#07090F] transition-transform hover:scale-[1.01]"
                 >
-                  <WhatsappLogo size={19} weight="fill" />
-                  <span>{t({ en: "Send via WhatsApp", ar: "إرسال عبر واتساب" })}</span>
+                  <WhatsappLogo size={20} weight="fill" />
+                  <span>{t({ en: "Send Brief via WhatsApp", ar: "إرسال الملخص عبر واتساب" })}</span>
                 </button>
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-900/15 bg-slate-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:border-white/15 dark:bg-white dark:text-[#07090F]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-900/15 bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:border-white/15 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
                 >
                   <PaperPlaneTilt size={16} />
                   <span>{t({ en: "Email", ar: "البريد" })}</span>
@@ -220,32 +385,63 @@ export default function FAQContact() {
         <p>
           © {new Date().getFullYear()} {COMPANY.name} — {t(COMPANY.motto)}
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={COMPANY.founderPortfolio}
             target="_blank"
             rel="noreferrer"
+            className="font-medium hover:text-[#2563EB]"
+          >
+            {t({
+              en: "Mansoor Al-emad — Founder Portfolio",
+              ar: "بورتفوليو المؤسس — منصور العماد",
+            })}
+          </a>
+          <a
+            href="/images/cv.html"
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-[#2563EB]"
           >
-            {t({ en: "Founder Portfolio", ar: "بورتفوليو المؤسس" })}
+            {t({ en: "Founder CV", ar: "السيرة الذاتية" })}
           </a>
-          <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-1 hover:text-[#2563EB]">
+          <a
+            href={`mailto:${COMPANY.email}`}
+            className="inline-flex items-center gap-1 hover:text-[#2563EB]"
+          >
             <EnvelopeSimple size={14} />
-            <span>{COMPANY.email}</span>
+            <span dir="ltr">{COMPANY.email}</span>
           </a>
         </div>
       </div>
 
-      {/* Floating Mobile Quick WhatsApp Pill */}
-      <a
-        href={quickWaUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={t({ en: "Chat on WhatsApp", ar: "تواصل عبر واتساب" })}
-        className="fixed bottom-4 end-4 z-30 inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-[#07090F] shadow-xl shadow-black/30 transition-transform active:scale-95 md:hidden"
+      {/* App-Style Mobile Bottom Quick-Dock (Inspired by DineReserve & Wanderly) */}
+      <nav
+        aria-label={t({ en: "Quick mobile actions", ar: "شريط الوصول السريع" })}
+        className="fixed inset-x-3 bottom-3 z-30 flex items-center justify-between gap-1 rounded-2xl border border-slate-900/12 bg-white/95 p-1.5 shadow-2xl shadow-black/20 backdrop-blur-lg md:hidden dark:border-white/12 dark:bg-[#111115]/95"
       >
-        <WhatsappLogo size={26} weight="fill" />
-      </a>
+        <a
+          href="#samples"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-2 text-xs font-semibold text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/5"
+        >
+          {t({ en: "5 Works", ar: "الأعمال" })}
+        </a>
+        <a
+          href="#pricing"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-2 text-xs font-semibold text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/5"
+        >
+          {t({ en: "Pricing", ar: "الأسعار" })}
+        </a>
+        <a
+          href={quickWaUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-[44px] flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 text-xs font-bold text-[#07090F]"
+        >
+          <WhatsappLogo size={18} weight="fill" />
+          <span>{t({ en: "WhatsApp", ar: "واتساب" })}</span>
+        </a>
+      </nav>
     </footer>
   );
 }

@@ -8,31 +8,33 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="border-y border-slate-900/10 bg-slate-900/[0.02] px-4 py-16 sm:px-6 sm:py-20 dark:border-white/10 dark:bg-white/[0.015]"
+      className="border-y border-slate-900/10 bg-slate-900/[0.015] px-4 py-16 sm:px-6 sm:py-24 dark:border-white/10 dark:bg-white/[0.012]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-            {t({ en: "How We Work", ar: "آلية العمل" })}
-          </p>
-          <h2 className="font-heading mt-2 text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">
-            {t({
-              en: "From WhatsApp chat to live launch in 4 steps.",
-              ar: "من محادثة واتساب إلى إطلاق موقعك في 4 خطوات.",
-            })}
-          </h2>
+        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
+              04 / {t({ en: "WORKFLOW", ar: "آلية التنفيذ" })}
+            </span>
+            <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+              {t({
+                en: "From WhatsApp chat to live launch in 4 steps.",
+                ar: "من محادثة واتساب إلى إطلاق موقعك في 4 خطوات.",
+              })}
+            </h2>
+          </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="studio-card grid divide-y divide-slate-900/8 overflow-hidden rounded-3xl sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x dark:divide-white/8">
           {PROCESS_STEPS.map((step) => (
-            <article
-              key={step.num}
-              className="rounded-2xl border border-slate-900/10 bg-white p-5 dark:border-white/10 dark:bg-[#0E131D]"
-            >
-              <span className="font-mono text-xs font-bold text-[#2563EB]">
-                {step.num}
-              </span>
-              <h3 className="font-heading mt-3 text-lg font-bold text-slate-900 dark:text-white">
+            <article key={step.num} className="p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="text-brand-gradient font-mono text-sm font-bold">
+                  {step.num}
+                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-white/20" />
+              </div>
+              <h3 className="font-heading mt-4 text-lg font-bold text-slate-950 dark:text-white">
                 {t(step.title)}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

@@ -76,20 +76,71 @@ export const SERVICES = [
   },
 ];
 
-// 4 Representative Samples — proving each tier you sell
+// 5 Showcase Projects — BlackBerry Flagship on top + 4 balanced cards below
 export const SAMPLES = [
   {
-    id: "sample-starter",
-    tierLabel: { en: "Starter Portfolio Sample · $50", ar: "نموذج الباقة الأساسية · 50$" },
-    title: { en: "Kahlan Al-Gabr — Global Trade", ar: "كهلان الجبر — إدارة الأعمال الدولية" },
-    image: "/images/portfolio-5.png",
-    liveUrl: "https://kahlan-algabr.vercel.app",
-    summary: {
-      en: "Clean, fast-loading personal showcase for international business and logistics with clear focus pillars.",
-      ar: "واجهة شخصية أنيقة وسريعة التحميل لإدارة الأعمال الدولية وسلاسل الإمداد مع عرض مرتب للمهارات.",
+    id: "sample-ecommerce",
+    featured: true,
+    tierLabel: {
+      en: "Flagship AI E-Commerce & PWA · $350 – $750",
+      ar: "المشروع الرائد · متجر ذكي وتطبيق جوال PWA",
     },
-    stack: ["Responsive UI", "Fast Load", "Clean Layout"],
-    packageTitle: { en: "Starter Portfolio ($50)", ar: "البورتفوليو الأساسي (50$)" },
+    title: {
+      en: "BlackBerry Store — AI Electronics Store",
+      ar: "متجر بلاك بيري — متجر إلكترونيات ذكي وتطبيق PWA",
+    },
+    image: "/images/phone store.png",
+    liveUrl: "https://www.blackberry-store.abrdns.com/",
+    summary: {
+      en: "Full-stack Next.js, React & Node.js storefront built for Sana'a's market—featuring installable mobile PWA mode, zero-data-waste loading, Cloudflare Analytics, and Mr. Berry, a product-aware AI assistant.",
+      ar: "متجر إلكتروني متكامل مبني بـ Next.js و React و Node.js ومصمم لسوق صنعاء؛ يدعم التثبيت كتطبيق جوال (PWA)، استهلاك بيانات خفيف، تحليلات Cloudflare، ومساعد الذكاء الاصطناعي «مستر بيري».",
+    },
+    highlights: {
+      en: ["Installable Mobile PWA", "Mr. Berry AI Assistant", "Cloudflare Analytics", "AR / EN + Dark Mode"],
+      ar: ["تثبيت كتطبيق جوال PWA", "مساعد ذكي للمنتجات", "تحليلات Cloudflare", "عربي/إنجليزي + وضع ليلي"],
+    },
+    stack: ["Next.js", "React", "Node.js", "Cloudflare", "AI"],
+    packageTitle: { en: "E-Commerce & AI Store", ar: "باقة المتجر الإلكتروني الذكي" },
+  },
+  {
+    id: "sample-social",
+    tierLabel: {
+      en: "Real-Time Social Web App · Custom Systems",
+      ar: "تطبيق تواصل اجتماعي لحظي · أنظمة مخصصة",
+    },
+    title: {
+      en: "Naba Social — Real-Time MERN Platform",
+      ar: "نبا سوشيل (Naba Social) — منصة تواصل لحظية",
+    },
+    image: "/images/naba-social.png",
+    liveUrl: "https://naba-social.onrender.com/",
+    summary: {
+      en: "Full-stack Arabic/English social networking web app powered by MERN & Socket.IO—with instant feeds, live notifications, bookmarks, profiles, and dark mode.",
+      ar: "شبكة تواصل اجتماعي عربية/إنجليزية متكاملة بتقنيات MERN و Socket.IO؛ تدعم المنشورات اللحظية، الإشعارات الفورية، الحفظ، والوضع الليلي.",
+    },
+    stack: ["MongoDB", "Express", "React", "Node.js", "Socket.IO"],
+    packageTitle: { en: "Custom Web System ($750+)", ar: "باقة الأنظمة والتطبيقات الخاصة" },
+  },
+  {
+    id: "sample-signature",
+    isFounder: true,
+    tierLabel: {
+      en: "Founder of Bestryful Soft · Signature Tier $500",
+      ar: "بورتفوليو مؤسس Bestryful Soft · التفاعلي الخاص 500$",
+    },
+    title: {
+      en: "Mansoor Al-emad — Founder's Portfolio",
+      ar: "منصور العماد — بورتفوليو المؤسس والمهندس الرئيسي",
+    },
+    image: "/images/portfolio-7.png",
+    liveUrl: "https://mansoor-bestryful.vercel.app",
+    cvUrl: "/images/cv.html",
+    summary: {
+      en: "Personal engineering portfolio of Mansoor Al-emad, Founder & CEO of Bestryful Soft—featuring 3D interactive cards, smooth motion choreography, and live bilingual case studies.",
+      ar: "الموقع الشخصي للمهندس منصور العماد، مؤسس ومدير بيستريفول سوفت؛ يضم بطاقات تفاعلية ثلاثية الأبعاد، تحول سلس بين اللغات والمظهر، وعرضاً متقدماً للأعمال.",
+    },
+    stack: ["Founder's Site", "React", "Motion", "3D Interactive", "AR / EN"],
+    packageTitle: { en: "Signature Interactive Studio ($500)", ar: "البورتفوليو التفاعلي الخاص (500$)" },
   },
   {
     id: "sample-executive",
@@ -98,37 +149,24 @@ export const SAMPLES = [
     image: "/images/portfolio-3.png",
     liveUrl: "https://abdulrazaaq-nasser.vercel.app",
     summary: {
-      en: "Bilingual AR/EN consulting & media platform with RTL precision, authoritative branding, and consultation booking.",
-      ar: "منصة استشارية وإعلامية ثنائية اللغة بتصميم فخم ومواعيد استشارات مباشرة.",
+      en: "Bilingual AR/EN consulting & media platform with RTL precision, authoritative branding, and direct consultation booking.",
+      ar: "منصة استشارية وإعلامية ثنائية اللغة بتصميم فخم وحجز استشارات مباشرة.",
     },
     stack: ["React", "AR / EN (RTL)", "Consultation CTA"],
     packageTitle: { en: "Executive Bilingual Portfolio ($150)", ar: "البورتفوليو التنفيذي ثنائي اللغة (150$)" },
   },
   {
-    id: "sample-signature",
-    tierLabel: { en: "Signature Interactive Sample · $500", ar: "نموذج التفاعلي المتقدم · 500$" },
-    title: { en: "Mansoor Al-emad — Interactive Studio", ar: "منصور العماد — الاستوديو التفاعلي" },
-    image: "/images/portfolio-7.png",
-    liveUrl: "https://mansoor-bestryful.vercel.app",
+    id: "sample-starter",
+    tierLabel: { en: "Starter Portfolio Sample · $50", ar: "نموذج الباقة الأساسية · 50$" },
+    title: { en: "Kahlan Al-Gabr — Global Trade", ar: "كهلان الجبر — إدارة الأعمال الدولية" },
+    image: "/images/portfolio-5.png",
+    liveUrl: "https://kahlan-algabr.vercel.app",
     summary: {
-      en: "Flagship interactive studio featuring 3D WebGL lanyard, scroll-scrubbed showcase, theme bubble, and bilingual case studies.",
-      ar: "بورتفوليو تفاعلي متقدم يضم بطاقة ثلاثية الأبعاد، عرض سكرول تفاعلي، تبديل مظهر سلس، ودراسات حالة.",
+      en: "Clean, ultra-lightweight personal showcase for international business and logistics with clear focus pillars.",
+      ar: "واجهة شخصية أنيقة وخفيفة جداً لإدارة الأعمال الدولية وسلاسل الإمداد.",
     },
-    stack: ["React", "Motion", "3D / Interactive", "AR / EN"],
-    packageTitle: { en: "Signature Interactive Studio ($500)", ar: "البورتفوليو التفاعلي الخاص (500$)" },
-  },
-  {
-    id: "sample-ecommerce",
-    tierLabel: { en: "AI E-Commerce Sample · $350 – $750", ar: "نموذج المتجر الذكي · 350$ – 750$" },
-    title: { en: "BlackBerry Store — AI Store & PWA", ar: "متجر بلاك بيري — متجر ذكي وتطبيق" },
-    image: "/images/phone store.png",
-    liveUrl: "https://www.blackberry-store.abrdns.com/",
-    summary: {
-      en: "Full-stack Next.js, React & Node.js storefront in Sana'a with PWA install, Cloudflare Analytics, and catalog-aware AI humor.",
-      ar: "متجر إلكتروني متكامل في صنعاء بـ Next.js و React و Node.js يدعم تثبيت التطبيق وتحليلات Cloudflare وذكاء اصطناعي تفاعلي.",
-    },
-    stack: ["Next.js", "Node.js", "Cloudflare Analytics", "AI"],
-    packageTitle: { en: "E-Commerce Store", ar: "باقة المتجر الإلكتروني" },
+    stack: ["Responsive UI", "Fast Load", "Clean Layout"],
+    packageTitle: { en: "Starter Portfolio ($50)", ar: "البورتفوليو الأساسي (50$)" },
   },
 ];
 
@@ -440,3 +478,25 @@ export const FAQS = [
     },
   },
 ];
+
+export const BRIEF_OPTIONS = {
+  types: [
+    { id: "store", en: "E-Commerce Store", ar: "متجر إلكتروني" },
+    { id: "portfolio", en: "Personal / Executive Portfolio", ar: "بورتفوليو شخصي" },
+    { id: "company", en: "Company Website", ar: "موقع شركة" },
+    { id: "webapp", en: "Social / Web App", ar: "تطبيق ويب / نظام" },
+    { id: "media", en: "Logo / Video Ad", ar: "شعار / فيديو إعلاني" },
+  ],
+  budgets: [
+    { id: "50-150", en: "$50 – $150", ar: "50$ – 150$" },
+    { id: "180-350", en: "$180 – $350", ar: "180$ – 350$" },
+    { id: "500+", en: "$500+", ar: "500$+" },
+    { id: "consult", en: "Need Advice", ar: "أحتاج استشارة" },
+  ],
+  addons: [
+    { id: "domain", en: ".com Domain & Hosting", ar: "نطاق .com واستضافة" },
+    { id: "bilingual", en: "AR + EN Bilingual", ar: "ثنائي اللغة عربي/إنجليزي" },
+    { id: "ai", en: "AI Assistant", ar: "مساعد ذكاء اصطناعي" },
+    { id: "logo", en: "Brand Logo", ar: "تصميم شعار" },
+  ],
+};

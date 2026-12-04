@@ -38,6 +38,64 @@ html[dir="rtl"] .font-heading {
   line-height: 1.25;
 }
 
+:root {
+  --surface-page: #f8f9fb;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1f3f7;
+  --border-hairline: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --brand-cyan: #0ea5e9;
+  --brand-blue: #2563eb;
+  --brand-violet: #7c3aed;
+}
+
+html.dark {
+  --surface-page: #09090b;
+  --surface-card: #111115;
+  --surface-subtle: #18181d;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.17);
+}
+
+/* Architectural 0 KB Studio Grid */
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* Bestryful Logo Brand Gradient Accent */
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--brand-cyan) 0%, var(--brand-blue) 52%, var(--brand-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--brand-cyan) 0%, var(--brand-blue) 52%, var(--brand-violet) 100%);
+}
+
+/* Tactile Studio Surface */
+.studio-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.dark .studio-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 34px -16px rgba(0, 0, 0, 0.65);
+}
+
+.studio-card:hover {
+  border-color: var(--border-strong);
+}
+
 /* Circular Theme Bubble Transition */
 ::view-transition-old(root),
 ::view-transition-new(root) {

@@ -1,7 +1,7 @@
 // src/components/SampleModal.jsx
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, WhatsappLogo, X } from "@phosphor-icons/react";
+import { ArrowUpRight, FileText, WhatsappLogo, X } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { buildWhatsAppLink } from "../data/companyData";
 
@@ -46,7 +46,7 @@ export default function SampleModal({ sample, onClose }) {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl border border-slate-900/10 bg-[#F7F8FA] p-5 text-slate-900 shadow-2xl sm:rounded-3xl sm:p-7 dark:border-white/10 dark:bg-[#0E131D] dark:text-white"
+            className="max-h-[90svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl border border-slate-900/10 bg-[#F8F9FB] p-5 text-slate-900 shadow-2xl sm:rounded-3xl sm:p-7 dark:border-white/10 dark:bg-[#111115] dark:text-white"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-900/10 pb-4 dark:border-white/10">
               <div>
@@ -104,6 +104,18 @@ export default function SampleModal({ sample, onClose }) {
                 <WhatsappLogo size={18} weight="fill" />
                 <span>{t({ en: "Order Similar Package", ar: "اطلب باقة مشابهة" })}</span>
               </a>
+
+              {sample.cvUrl && (
+                <a
+                  href={sample.cvUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-900/15 bg-white px-4 text-sm font-semibold text-slate-900 hover:border-[#2563EB] dark:border-white/15 dark:bg-white/5 dark:text-white"
+                >
+                  <FileText size={16} />
+                  <span>{t({ en: "Founder CV", ar: "السيرة الذاتية" })}</span>
+                </a>
+              )}
 
               <a
                 href={sample.liveUrl}
