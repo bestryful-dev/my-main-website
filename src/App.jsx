@@ -28,7 +28,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <div className="min-h-[100svh] bg-[#F8F9FB] text-slate-900 transition-colors duration-300 selection:bg-[#2563EB] selection:text-white [overflow-x:clip] dark:bg-[#09090B] dark:text-[#F4F4F6]">
+        <div className="min-h-[100svh] bg-[#EEF2F7] text-slate-900 transition-colors duration-300 selection:bg-[#2563EB] selection:text-white [overflow-x:clip] dark:bg-[#09090B] dark:text-[#F4F4F6]">
           <Navbar />
 
           <main>

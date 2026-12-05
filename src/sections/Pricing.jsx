@@ -37,11 +37,11 @@ export default function Pricing() {
           })}
         </p>
 
-        {/* Segmented Pill Tabs */}
+        {/* Segmented Pill Tabs with Smooth Sliding Pill */}
         <div
           role="tablist"
           aria-label={t({ en: "Pricing categories", ar: "فئات الباقات" })}
-          className="mt-8 inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-slate-900/10 bg-slate-900/[0.03] p-1.5 dark:border-white/10 dark:bg-white/[0.03]"
+          className="mt-8 inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-slate-900/10 bg-[#E3E9F2] p-1.5 dark:border-white/10 dark:bg-white/[0.04]"
         >
           {PRICING_TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -52,13 +52,24 @@ export default function Pricing() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:px-5 sm:text-sm ${
+                className={`relative min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:px-5 sm:text-sm ${
                   active
-                    ? "bg-white text-slate-950 shadow-xs dark:bg-[#1C1C22] dark:text-white"
+                    ? "text-slate-950 dark:text-white"
                     : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
-                {t(tab.label)}
+                {active && (
+                  <motion.span
+                    layoutId="pricing-tab-pill"
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 450, damping: 34 }
+                    }
+                    className="absolute inset-0 rounded-xl bg-white shadow-xs dark:bg-[#1E202B]"
+                  />
+                )}
+                <span className="relative z-10">{t(tab.label)}</span>
               </button>
             );
           })}

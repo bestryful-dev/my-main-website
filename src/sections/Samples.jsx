@@ -13,7 +13,7 @@ export default function Samples({ onSelectSample }) {
   return (
     <section
       id="samples"
-      className="border-y border-slate-900/10 bg-slate-900/[0.015] px-4 py-16 sm:px-6 sm:py-24 dark:border-white/10 dark:bg-white/[0.012]"
+      className="border-y border-slate-900/10 bg-[#E5EBF3]/65 px-4 py-16 sm:px-6 sm:py-24 dark:border-white/10 dark:bg-white/[0.018]"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

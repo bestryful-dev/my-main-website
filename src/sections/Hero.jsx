@@ -1,6 +1,6 @@
 // src/sections/Hero.jsx
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowDown,
   CheckCircle,
@@ -70,6 +70,7 @@ export default function Hero({ onSelectSample }) {
   const { lang, t } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [activeTrack, setActiveTrack] = useState("stores");
+  const [heroBgMissing, setHeroBgMissing] = useState(false);
 
   const track = HERO_TRACKS.find((item) => item.id === activeTrack) || HERO_TRACKS[0];
   const matchedSample =
@@ -98,18 +99,31 @@ export default function Hero({ onSelectSample }) {
           MOBILE VIEW (< md): Wanderly-Inspired App Header + Logo Background
       ===================================================================== */}
       <div className="pb-10 md:hidden">
-        {/* Top Cobalt Header with Bestryful Logo Image as Background */}
-        <div className="relative overflow-hidden bg-[#0F38A5] px-4 pb-20 pt-8 text-white">
+        {/* Top Cobalt Header with /images/hero-bg.jpg Placeholder + Bestryful Logo Watermark */}
+        <div className="relative overflow-hidden bg-[#0B2D8A] px-4 pb-20 pt-8 text-white">
+          {/* Placeholder custom hero background — automatically activates once you add public/images/hero-bg.jpg */}
+          {!heroBgMissing && (
+            <img
+              src="/images/hero-bg.jpg"
+              alt=""
+              aria-hidden="true"
+              onError={() => setHeroBgMissing(true)}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+            />
+          )}
+          {/* Bestryful Logo Watermark Layer */}
           <img
             src="/bestryful-logo.png"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-45"
+            className={`pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center ${
+              heroBgMissing ? "opacity-45" : "opacity-20 mix-blend-screen"
+            }`}
           />
-          {/* Rich directional gradient scrim so text stays 100% legible over logo */}
+          {/* Rich Cobalt Directional Gradient Scrim for 4.5:1+ Crisp Text Contrast */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A256E]/80 via-[#1548C7]/85 to-[#1D5CE8]/95 dark:from-[#07153D]/88 dark:via-[#0D2B78]/92 dark:to-[#09090B]/98"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081F63]/78 via-[#1242BD]/82 to-[#1D5CE8]/95 dark:from-[#061233]/88 dark:via-[#0B256B]/90 dark:to-[#09090B]/98"
           />
 
           <motion.div
@@ -176,53 +190,71 @@ export default function Hero({ onSelectSample }) {
                     <Icon size={20} weight={active ? "fill" : "regular"} />
                     <span className="truncate">{t(item.tab)}</span>
                     {active && (
-                      <span className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-full bg-[#2563EB] dark:bg-[#60A5FA]" />
+                      <motion.span
+                        layoutId="hero-mobile-tab-line"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 450, damping: 34 }
+                        }
+                        className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"
+                      />
                     )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Crisp Input-Style Info Row (Project + Price) */}
-            <div className="mt-4 grid grid-cols-12 gap-2.5">
-              <div className="col-span-8 flex items-center gap-2.5 rounded-2xl border border-slate-900/8 bg-slate-50 p-2.5 dark:border-white/8 dark:bg-white/[0.03]">
-                <img
-                  src={matchedSample.image}
-                  alt={t(matchedSample.title)}
-                  className="h-11 w-14 shrink-0 rounded-xl object-cover object-top ring-1 ring-black/10"
-                />
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {t({ en: "Live Sample", ar: "نموذج حي" })}
-                  </p>
-                  <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
-                    {t(track.sample)}
-                  </p>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTrack}
+                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+              >
+                {/* Crisp Input-Style Info Row (Project + Price) */}
+                <div className="mt-4 grid grid-cols-12 gap-2.5">
+                  <div className="col-span-8 flex items-center gap-2.5 rounded-2xl border border-slate-900/8 bg-[#F1F5FA] p-2.5 dark:border-white/8 dark:bg-white/[0.03]">
+                    <img
+                      src={matchedSample.image}
+                      alt={t(matchedSample.title)}
+                      className="h-11 w-14 shrink-0 rounded-xl object-cover object-top ring-1 ring-black/10"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        {t({ en: "Live Sample", ar: "نموذج حي" })}
+                      </p>
+                      <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
+                        {t(track.sample)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="col-span-4 flex flex-col justify-center rounded-2xl border border-slate-900/8 bg-[#F1F5FA] px-3 py-2 text-center dark:border-white/8 dark:bg-white/[0.03]">
+                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {t({ en: "From", ar: "يبدأ من" })}
+                    </p>
+                    <p
+                      dir="ltr"
+                      className="font-mono text-sm font-extrabold tabular-nums text-[#2563EB] dark:text-[#60A5FA]"
+                    >
+                      {track.price}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="col-span-4 flex flex-col justify-center rounded-2xl border border-slate-900/8 bg-slate-50 px-3 py-2 text-center dark:border-white/8 dark:bg-white/[0.03]">
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {t({ en: "From", ar: "يبدأ من" })}
-                </p>
-                <p
-                  dir="ltr"
-                  className="font-mono text-sm font-extrabold tabular-nums text-[#2563EB] dark:text-[#60A5FA]"
-                >
-                  {track.price}
-                </p>
-              </div>
-            </div>
-
-            {/* Key Capabilities */}
-            <ul className="mt-3.5 space-y-1.5 px-1 text-xs font-medium text-slate-700 dark:text-slate-300">
-              {points.map((pt) => (
-                <li key={pt} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
+                {/* Key Capabilities */}
+                <ul className="mt-3.5 space-y-1.5 px-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+                  {points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
 
             {/* Direct No-Scroll Live Preview CTA + Pricing Link */}
             <div className="mt-4 flex items-center gap-2">
@@ -271,9 +303,28 @@ export default function Hero({ onSelectSample }) {
       </div>
 
       {/* =====================================================================
-          DESKTOP VIEW (>= md): Clean Light/Dark Studio Split Hero
+          DESKTOP VIEW (>= md): Clean Studio Split Hero + Placeholder Hero Backdrop
       ===================================================================== */}
-      <div className="relative hidden px-6 pb-24 pt-20 md:block">
+      <div className="relative hidden overflow-hidden px-6 pb-24 pt-20 md:block">
+        {/* Placeholder Hero Background Image — fades cleanly beneath studio scrim */}
+        {!heroBgMissing && (
+          <img
+            src="/images/hero-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            onError={() => setHeroBgMissing(true)}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 dark:opacity-25"
+          />
+        )}
+        {/* Studio Mesh Fallback + Readable Scrim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_70%_20%,rgba(14,165,233,0.14),transparent_65%),radial-gradient(ellipse_60%_50%_at_20%_80%,rgba(124,58,237,0.10),transparent_60%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#EEF2F7]/75 via-[#EEF2F7]/65 to-[#EEF2F7] dark:from-[#09090B]/70 dark:via-[#09090B]/60 dark:to-[#09090B]"
+        />
         <div aria-hidden="true" className="bg-studio-grid pointer-events-none absolute inset-0" />
         <div
           aria-hidden="true"
@@ -381,7 +432,7 @@ export default function Hero({ onSelectSample }) {
               <div
                 role="tablist"
                 aria-label={t({ en: "Service tracks", ar: "مسارات الخدمات" })}
-                className="grid grid-cols-3 gap-1.5 rounded-2xl bg-slate-900/[0.04] p-1.5 dark:bg-white/[0.04]"
+                className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#E8EDF5] p-1.5 dark:bg-white/[0.04]"
               >
                 {HERO_TRACKS.map((item) => {
                   const Icon = item.icon;
@@ -393,72 +444,97 @@ export default function Hero({ onSelectSample }) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveTrack(item.id)}
-                      className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold transition-all ${
+                      className={`relative flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold transition-colors ${
                         active
-                          ? "bg-white text-slate-950 shadow-xs dark:bg-[#1C1C22] dark:text-white"
+                          ? "text-slate-950 dark:text-white"
                           : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                       }`}
                     >
-                      <Icon size={17} weight={active ? "fill" : "regular"} className={active ? "text-[#2563EB]" : ""} />
-                      <span className="truncate">{t(item.tab)}</span>
+                      {active && (
+                        <motion.span
+                          layoutId="hero-desktop-tab-pill"
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 450, damping: 34 }
+                          }
+                          className="absolute inset-0 rounded-xl bg-white shadow-xs dark:bg-[#1E202B]"
+                        />
+                      )}
+                      <Icon
+                        size={17}
+                        weight={active ? "fill" : "regular"}
+                        className={`relative z-10 ${active ? "text-[#2563EB] dark:text-[#60A5FA]" : ""}`}
+                      />
+                      <span className="relative z-10 truncate">{t(item.tab)}</span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Mini Preview Banner for Active Track */}
-              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-900/8 bg-slate-50 p-2.5 dark:border-white/8 dark:bg-white/[0.03]">
-                <img
-                  src={matchedSample.image}
-                  alt={t(matchedSample.title)}
-                  className="h-12 w-16 shrink-0 rounded-xl object-cover object-top ring-1 ring-black/10"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {t({ en: "Featured Live Preview", ar: "النموذج الحي المرتبط" })}
-                  </p>
-                  <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
-                    {t(track.sample)}
-                  </p>
-                </div>
-                <span
-                  dir="ltr"
-                  className="font-mono text-sm font-extrabold tabular-nums text-[#2563EB] dark:text-[#60A5FA]"
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTrack}
+                  initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
                 >
-                  {track.price}
-                </span>
-              </div>
+                  {/* Mini Preview Banner for Active Track */}
+                  <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-900/8 bg-[#F1F5FA] p-2.5 dark:border-white/8 dark:bg-white/[0.03]">
+                    <img
+                      src={matchedSample.image}
+                      alt={t(matchedSample.title)}
+                      className="h-12 w-16 shrink-0 rounded-xl object-cover object-top ring-1 ring-black/10"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        {t({ en: "Featured Live Preview", ar: "النموذج الحي المرتبط" })}
+                      </p>
+                      <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                        {t(track.sample)}
+                      </p>
+                    </div>
+                    <span
+                      dir="ltr"
+                      className="font-mono text-sm font-extrabold tabular-nums text-[#2563EB] dark:text-[#60A5FA]"
+                    >
+                      {track.price}
+                    </span>
+                  </div>
 
-              <div className="mt-4">
-                <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
-                  {t(track.title)}
-                </h2>
+                  <div className="mt-4">
+                    <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
+                      {t(track.title)}
+                    </h2>
 
-                <ul className="mt-3 space-y-2 border-t border-slate-900/8 pt-3 text-sm font-medium text-slate-700 dark:border-white/8 dark:text-slate-300">
-                  {points.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2.5">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+                    <ul className="mt-3 space-y-2 border-t border-slate-900/8 pt-3 text-sm font-medium text-slate-700 dark:border-white/8 dark:text-slate-300">
+                      {points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2.5">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
 
-                <div className="mt-5 flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={openMatchedPreview}
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1D4ED8]"
-                  >
-                    <Eye size={16} weight="bold" />
-                    <span>{t({ en: "Live Preview", ar: "شاهد النموذج الحي" })}</span>
-                  </button>
-                  <a
-                    href="#pricing"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-900/12 px-4 text-xs font-semibold text-slate-800 hover:border-[#2563EB] dark:border-white/12 dark:text-slate-200"
-                  >
-                    {t({ en: "Prices", ar: "الأسعار" })}
-                  </a>
-                </div>
+              <div className="mt-5 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={openMatchedPreview}
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+                >
+                  <Eye size={16} weight="bold" />
+                  <span>{t({ en: "Live Preview", ar: "شاهد النموذج الحي" })}</span>
+                </button>
+                <a
+                  href="#pricing"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-slate-900/12 px-4 text-xs font-semibold text-slate-800 hover:border-[#2563EB] dark:border-white/12 dark:text-slate-200"
+                >
+                  {t({ en: "Prices", ar: "الأسعار" })}
+                </a>
               </div>
             </div>
 

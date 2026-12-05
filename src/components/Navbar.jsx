@@ -26,7 +26,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-900/10 bg-[#F8F9FB]/95 transition-colors md:bg-[#F8F9FB]/80 md:backdrop-blur-xl dark:border-white/10 dark:bg-[#09090B]/95 md:dark:bg-[#09090B]/80">
+    <header className="sticky top-0 z-40 border-b border-slate-900/10 bg-[#EEF2F7]/95 transition-colors md:bg-[#EEF2F7]/85 md:backdrop-blur-xl dark:border-white/10 dark:bg-[#09090B]/95 md:dark:bg-[#09090B]/80">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand */}
         <a href="#top" className="inline-flex min-h-[44px] items-center gap-3">

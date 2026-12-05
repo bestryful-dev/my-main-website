@@ -21,6 +21,25 @@ export const COMPANY = {
   founderPortfolio: "https://mansoor-bestryful.vercel.app",
 };
 
+export const FOUNDER = {
+  name: {
+    en: "Mansoor Al-emad",
+    ar: "منصور العماد",
+  },
+  role: {
+    en: "Founder & CEO · End-to-End Full-Stack Software Engineer",
+    ar: "المؤسس والمدير التنفيذي · مهندس برمجيات متكامل (End-to-End)",
+  },
+  bio: {
+    en: "Computer Science graduate (B.Tech) building complete digital products from first pixel to cloud production—combining UI/UX, Next.js, React, Node.js, PHP, SQL/MongoDB, Socket.IO real-time systems, and AI integrations engineered for instant speed.",
+    ar: "خريج علوم الحاسوب ومهندس برمجيات متكامل أبني المنتجات الرقمية من الفكرة والتصميم وحتى النشر السحابي—بدمج واجهات React و Next.js مع خوادم Node.js و PHP وقواعد بيانات SQL و MongoDB وأنظمة Socket.IO اللحظية والذكاء الاصطناعي.",
+  },
+  avatar: "/images/myImage.png",
+  portfolioUrl: "https://mansoor-bestryful.vercel.app",
+  cvUrl: "/images/cv.html",
+  stack: ["End-to-End Architecture", "Next.js / MERN", "PHP & SQL", "AI & Cloud"],
+};
+
 export function buildWhatsAppLink(messageText) {
   return `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(messageText)}`;
 }

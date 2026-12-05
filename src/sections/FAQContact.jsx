@@ -2,10 +2,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  ArrowUpRight,
   Check,
   Clock,
   Copy,
   EnvelopeSimple,
+  FileText,
   House,
   Layout,
   MapPin,
@@ -14,6 +16,7 @@ import {
   Phone,
   Plus,
   Tag,
+  TerminalWindow,
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
@@ -22,6 +25,7 @@ import {
   buildWhatsAppLink,
   COMPANY,
   FAQS,
+  FOUNDER,
 } from "../data/companyData";
 
 export default function FAQContact() {
@@ -35,6 +39,7 @@ export default function FAQContact() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [copiedField, setCopiedField] = useState(null);
+  const [founderImgMissing, setFounderImgMissing] = useState(false);
 
   const handleCopy = async (value, field) => {
     try {
@@ -385,8 +390,84 @@ export default function FAQContact() {
         </div>
       </div>
 
+      {/* Founder & End-to-End Developer Credits Card */}
+      <section
+        aria-label={t({ en: "Founder Credits", ar: "المطور والمؤسس" })}
+        className="studio-card mt-14 overflow-hidden rounded-3xl p-6 sm:p-8"
+      >
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            {/* Portrait Slot (Add your portrait to public/images/founder.jpg) */}
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-slate-900/10 bg-[#2563EB]/10 dark:border-white/15">
+              {!founderImgMissing ? (
+                <img
+                  src={FOUNDER.avatar}
+                  alt={t(FOUNDER.name)}
+                  onError={() => setFounderImgMissing(true)}
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                <div className="bg-brand-gradient flex h-full w-full items-center justify-center font-heading text-xl font-extrabold text-white">
+                  MA
+                </div>
+              )}
+            </div>
+
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB]/10 px-3 py-1 text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                <TerminalWindow size={14} weight="bold" />
+                <span>{t({ en: "Engineered End-to-End By", ar: "تطوير وإشراف هندسي متكامل" })}</span>
+              </div>
+
+              <h3 className="font-heading mt-2.5 text-xl font-bold text-slate-950 sm:text-2xl dark:text-white">
+                {t(FOUNDER.name)}
+              </h3>
+              <p className="text-xs font-semibold text-slate-600 sm:text-sm dark:text-slate-300">
+                {t(FOUNDER.role)}
+              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {t(FOUNDER.bio)}
+              </p>
+
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {FOUNDER.stack.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-slate-900/10 bg-[#EEF2F7] px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap gap-2.5 sm:flex-col">
+            <a
+              href={FOUNDER.portfolioUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-xs font-bold text-white transition-colors hover:bg-slate-800 sm:flex-none dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+            >
+              <span>{t({ en: "Visit My Portfolio", ar: "زيارة البورتفوليو الخاص بي" })}</span>
+              <ArrowUpRight size={15} />
+            </a>
+
+            <a
+              href={FOUNDER.cvUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-900/12 px-5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#2563EB] sm:flex-none dark:border-white/12 dark:text-slate-200"
+            >
+              <FileText size={15} />
+              <span>{t({ en: "View Full CV", ar: "عرض السيرة الذاتية" })}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Footer bottom bar */}
-      <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-slate-900/10 pt-6 text-xs text-slate-500 sm:flex-row dark:border-white/10 dark:text-slate-400">
+      <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-900/10 pt-6 text-xs text-slate-500 sm:flex-row dark:border-white/10 dark:text-slate-400">
         <p>
           © {new Date().getFullYear()} {COMPANY.name} — {t(COMPANY.motto)}
         </p>
