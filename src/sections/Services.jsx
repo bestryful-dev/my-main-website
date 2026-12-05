@@ -22,9 +22,11 @@ export default function Services() {
         {/* Sticky Editorial Summary Column */}
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-              01 / {t({ en: "CAPABILITIES", ar: "القدرات والحلول" })}
-            </span>
+            <p className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+              <span dir="ltr" className="font-mono">01</span>
+              {" · "}
+              {t({ en: "CAPABILITIES", ar: "القدرات والحلول" })}
+            </p>
             <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
               {t({
                 en: "Everything you need to launch and scale.",
@@ -71,7 +73,7 @@ export default function Services() {
                     {service.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-slate-900/10 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                        className="rounded-md border border-slate-900/10 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
                       >
                         {tag}
                       </span>

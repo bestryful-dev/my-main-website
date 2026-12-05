@@ -39,7 +39,7 @@ export default function Navbar() {
             <span className="font-heading text-sm font-bold text-slate-900 dark:text-white">
               {COMPANY.name}
             </span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
               {t({ en: "Web & Software Studio", ar: "للبرمجيات وحلول الويب" })}
             </span>
           </span>

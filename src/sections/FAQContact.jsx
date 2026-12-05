@@ -6,11 +6,14 @@ import {
   Clock,
   Copy,
   EnvelopeSimple,
+  House,
+  Layout,
   MapPin,
   Minus,
   PaperPlaneTilt,
   Phone,
   Plus,
+  Tag,
   WhatsappLogo,
 } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
@@ -112,9 +115,11 @@ export default function FAQContact() {
       <div className="grid gap-12 lg:grid-cols-12">
         {/* FAQ Column */}
         <div className="lg:col-span-5">
-          <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-            05 / {t({ en: "FAQ", ar: "الأسئلة الشائعة" })}
-          </span>
+          <p className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+            <span dir="ltr" className="font-mono">05</span>
+            {" · "}
+            {t({ en: "FAQ", ar: "الأسئلة الشائعة" })}
+          </p>
           <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
             {t({ en: "Answers before you start.", ar: "إجابات واضحة قبل البدء." })}
           </h2>
@@ -415,30 +420,39 @@ export default function FAQContact() {
         </div>
       </div>
 
-      {/* App-Style Mobile Bottom Quick-Dock (Inspired by DineReserve & Wanderly) */}
+      {/* Wanderly-Style Clean White Bottom App Navigation (Mobile Only) */}
       <nav
-        aria-label={t({ en: "Quick mobile actions", ar: "شريط الوصول السريع" })}
-        className="fixed inset-x-3 bottom-3 z-30 flex items-center justify-between gap-1 rounded-2xl border border-slate-900/12 bg-white/95 p-1.5 shadow-2xl shadow-black/20 backdrop-blur-lg md:hidden dark:border-white/12 dark:bg-[#111115]/95"
+        aria-label={t({ en: "Quick mobile navigation", ar: "شريط التنقل السريع" })}
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-900/10 bg-white/95 px-2 py-1.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-lg md:hidden dark:border-white/10 dark:bg-[#111115]/95"
       >
         <a
-          href="#samples"
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-2 text-xs font-semibold text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/5"
+          href="#top"
+          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]"
         >
-          {t({ en: "5 Works", ar: "الأعمال" })}
+          <House size={20} weight="fill" />
+          <span>{t({ en: "Home", ar: "الرئيسية" })}</span>
+        </a>
+        <a
+          href="#samples"
+          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+        >
+          <Layout size={20} />
+          <span>{t({ en: "Works", ar: "الأعمال" })}</span>
         </a>
         <a
           href="#pricing"
-          className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl px-2 text-xs font-semibold text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/5"
+          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
         >
-          {t({ en: "Pricing", ar: "الأسعار" })}
+          <Tag size={20} />
+          <span>{t({ en: "Pricing", ar: "الأسعار" })}</span>
         </a>
         <a
           href={quickWaUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[44px] flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 text-xs font-bold text-[#07090F]"
+          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-[#16A34A] dark:text-[#4ADE80]"
         >
-          <WhatsappLogo size={18} weight="fill" />
+          <WhatsappLogo size={20} weight="fill" />
           <span>{t({ en: "WhatsApp", ar: "واتساب" })}</span>
         </a>
       </nav>

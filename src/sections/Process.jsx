@@ -13,9 +13,11 @@ export default function Process() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-              04 / {t({ en: "WORKFLOW", ar: "آلية التنفيذ" })}
-            </span>
+            <p className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+              <span dir="ltr" className="font-mono">04</span>
+              {" · "}
+              {t({ en: "WORKFLOW", ar: "آلية التنفيذ" })}
+            </p>
             <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
               {t({
                 en: "From WhatsApp chat to live launch in 4 steps.",

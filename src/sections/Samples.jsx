@@ -18,10 +18,12 @@ export default function Samples({ onSelectSample }) {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-              02 / {t({ en: "SELECTED WORKS (05)", ar: "أعمالنا المختارة (05)" })}
-            </span>
-            <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+            <p className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+              <span dir="ltr" className="font-mono">02</span>
+              {" · "}
+              {t({ en: "SELECTED WORKS (05)", ar: "أعمالنا المختارة (05)" })}
+            </p>
+            <h2 className="font-heading mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
               {t({
                 en: "Five live builds across stores, apps & portfolios.",
                 ar: "5 مشاريع حية بين المتاجر والتطبيقات والبورتفوليو.",
@@ -36,7 +38,71 @@ export default function Samples({ onSelectSample }) {
           </p>
         </div>
 
-        {/* #1 Top Full-Width Flagship Showcase: BlackBerry Store */}
+        {/* MOBILE VIEW (< md): Horizontal Swipeable Project Cards (Inspired by Wanderly) */}
+        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:hidden">
+          {SAMPLES.map((sample) => (
+            <article
+              key={sample.id}
+              className="studio-card w-[82vw] max-w-[310px] shrink-0 snap-start overflow-hidden rounded-3xl"
+            >
+              <button
+                type="button"
+                onClick={() => onSelectSample(sample)}
+                className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-950 text-start"
+              >
+                <img
+                  src={sample.image}
+                  alt={t(sample.title)}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30"
+                />
+                <span
+                  className={`absolute start-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white backdrop-blur-md ${
+                    sample.featured
+                      ? "bg-[#2563EB]"
+                      : sample.isFounder
+                      ? "bg-slate-950/85 ring-1 ring-white/25"
+                      : "bg-slate-950/75"
+                  }`}
+                >
+                  {t(sample.tierLabel)}
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                  <h3 className="font-heading text-base font-bold leading-snug">
+                    {t(sample.title)}
+                  </h3>
+                </div>
+              </button>
+
+              <div className="flex items-center justify-between gap-2 p-3.5">
+                <button
+                  type="button"
+                  onClick={() => onSelectSample(sample)}
+                  className="inline-flex min-h-[44px] items-center text-xs font-bold text-[#2563EB] dark:text-[#60A5FA]"
+                >
+                  {t({ en: "Preview Details", ar: "التفاصيل" })}
+                </button>
+                <a
+                  href={sample.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-900/12 px-3.5 text-xs font-semibold text-slate-800 dark:border-white/12 dark:text-white"
+                >
+                  <span>{t({ en: "Open Live", ar: "فتح الموقع" })}</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* DESKTOP VIEW (>= md): #1 Top Full-Width Flagship Showcase */}
+        <div className="hidden md:block">
         <article className="studio-card group mb-6 overflow-hidden rounded-3xl">
           <div className="grid lg:grid-cols-12">
             <button
@@ -204,6 +270,7 @@ export default function Samples({ onSelectSample }) {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </div>
     </section>

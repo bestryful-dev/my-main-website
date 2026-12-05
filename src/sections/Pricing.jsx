@@ -19,9 +19,11 @@ export default function Pricing() {
       className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="text-center">
-        <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-          03 / {t({ en: "TRANSPARENT PACKAGES", ar: "الباقات والأسعار التنافسية" })}
-        </span>
+        <p className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+          <span dir="ltr" className="font-mono">03</span>
+          {" · "}
+          {t({ en: "TRANSPARENT PACKAGES", ar: "الباقات والأسعار التنافسية" })}
+        </p>
         <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
           {t({
             en: "Clear packages tailored to your budget.",

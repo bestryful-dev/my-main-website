@@ -32,7 +32,7 @@ export default function App() {
           <Navbar />
 
           <main>
-            <Hero />
+            <Hero onSelectSample={setSelectedSample} />
             <Services />
             <Samples onSelectSample={setSelectedSample} />
             <Pricing />
