@@ -18,7 +18,7 @@ export const COMPANY = {
   whatsapp: "967715172880",
   whatsappDisplay: "+967 715 172 880",
   domain: "https://bestryful.com",
-  founderPortfolio: "https://mansoor-bestryful.vercel.app",
+  founderPortfolio: "https://mansoor.bestryful.com",
 };
 
 export const FOUNDER = {
@@ -35,7 +35,7 @@ export const FOUNDER = {
     ar: "خريج علوم الحاسوب ومهندس برمجيات متكامل أبني المنتجات الرقمية من الفكرة والتصميم وحتى النشر السحابي—بدمج واجهات React و Next.js مع خوادم Node.js و PHP وقواعد بيانات SQL و MongoDB وأنظمة Socket.IO اللحظية والذكاء الاصطناعي.",
   },
   avatar: "/images/myImage.png",
-  portfolioUrl: "https://mansoor-bestryful.vercel.app",
+  portfolioUrl: "https://mansoor.bestryful.com",
   cvUrl: "/images/cv.html",
   stack: ["End-to-End Architecture", "Next.js / MERN", "PHP & SQL", "AI & Cloud"],
 };
@@ -152,7 +152,7 @@ export const SAMPLES = [
       ar: "منصور العماد — بورتفوليو المؤسس والمهندس الرئيسي",
     },
     image: "/images/portfolio-7.png",
-    liveUrl: "https://mansoor-bestryful.vercel.app",
+    liveUrl: "https://mansoor.bestryful.com",
     cvUrl: "/images/cv.html",
     summary: {
       en: "Personal engineering portfolio of Mansoor Al-emad, Founder & CEO of Bestryful Soft—featuring 3D interactive cards, smooth motion choreography, and live bilingual case studies.",

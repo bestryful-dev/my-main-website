@@ -66,11 +66,30 @@ const MOBILE_TRUST_PILLS = [
   { icon: Headset, label: { en: "Direct Support", ar: "دعم مباشر" } },
 ];
 
+const HERO_BG_PATHS = [
+  "/images/hero-bg.webp",
+  "/images/hero-bg.avif",
+  "/images/hero-bg.png",
+  "/images/hero-bg.jpg",
+  "/images/hero-bg.jpeg",
+  "/images/hero-bg.jfif",
+  "/images/hero-bg.svg",
+  "/hero-bg.webp",
+  "/hero-bg.avif",
+  "/hero-bg.png",
+  "/hero-bg.jpg",
+];
+
 export default function Hero({ onSelectSample }) {
   const { lang, t } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [activeTrack, setActiveTrack] = useState("stores");
-  const [heroBgMissing, setHeroBgMissing] = useState(false);
+  const [bgIndex, setBgIndex] = useState(0);
+
+  const bgSrc = bgIndex < HERO_BG_PATHS.length ? HERO_BG_PATHS[bgIndex] : null;
+  const handleBgError = (failedSrc) => {
+    setBgIndex((prev) => (HERO_BG_PATHS[prev] === failedSrc ? prev + 1 : prev));
+  };
 
   const track = HERO_TRACKS.find((item) => item.id === activeTrack) || HERO_TRACKS[0];
   const matchedSample =
@@ -99,31 +118,30 @@ export default function Hero({ onSelectSample }) {
           MOBILE VIEW (< md): Wanderly-Inspired App Header + Logo Background
       ===================================================================== */}
       <div className="pb-10 md:hidden">
-        {/* Top Cobalt Header with /images/hero-bg.jpg Placeholder + Bestryful Logo Watermark */}
+        {/* Top Cobalt Header with hero-bg.webp + Subtle Bestryful Logo Watermark */}
         <div className="relative overflow-hidden bg-[#0B2D8A] px-4 pb-20 pt-8 text-white">
-          {/* Placeholder custom hero background — automatically activates once you add public/images/hero-bg.jpg */}
-          {!heroBgMissing && (
+          {bgSrc && (
             <img
-              src="/images/hero-bg.jpg"
+              src={bgSrc}
               alt=""
               aria-hidden="true"
-              onError={() => setHeroBgMissing(true)}
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+              onError={() => handleBgError(bgSrc)}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-100"
             />
           )}
-          {/* Bestryful Logo Watermark Layer */}
+          {/* Subtle Bestryful Logo Aura */}
           <img
             src="/bestryful-logo.png"
             alt=""
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center ${
-              heroBgMissing ? "opacity-45" : "opacity-20 mix-blend-screen"
+              !bgSrc ? "opacity-45" : "opacity-15 mix-blend-screen"
             }`}
           />
-          {/* Rich Cobalt Directional Gradient Scrim for 4.5:1+ Crisp Text Contrast */}
+          {/* Lighter Cobalt Scrim: Lets your blue-white wave show through clearly */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#081F63]/78 via-[#1242BD]/82 to-[#1D5CE8]/95 dark:from-[#061233]/88 dark:via-[#0B256B]/90 dark:to-[#09090B]/98"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09246E]/55 via-[#1242BD]/42 to-[#1D5CE8]/78 dark:from-[#06102E]/72 dark:via-[#0A2266]/60 dark:to-[#09090B]/92"
           />
 
           <motion.div
@@ -303,32 +321,26 @@ export default function Hero({ onSelectSample }) {
       </div>
 
       {/* =====================================================================
-          DESKTOP VIEW (>= md): Clean Studio Split Hero + Placeholder Hero Backdrop
+          DESKTOP VIEW (>= md): Bright Wave Hero Backdrop + Crisp Dark Ink Typography
       ===================================================================== */}
-      <div className="relative hidden overflow-hidden px-6 pb-24 pt-20 md:block">
-        {/* Placeholder Hero Background Image — fades cleanly beneath studio scrim */}
-        {!heroBgMissing && (
+      <div className="relative hidden overflow-hidden bg-[#EEF2F7] px-6 pb-24 pt-20 md:block dark:bg-[#09090B]">
+        {bgSrc && (
           <img
-            src="/images/hero-bg.jpg"
+            src={bgSrc}
             alt=""
             aria-hidden="true"
-            onError={() => setHeroBgMissing(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 dark:opacity-25"
+            onError={() => handleBgError(bgSrc)}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-95 dark:opacity-30"
           />
         )}
-        {/* Studio Mesh Fallback + Readable Scrim */}
+        {/* Gentle bottom fade into #EEF2F7 canvas (keeps wave clearly visible) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_70%_20%,rgba(14,165,233,0.14),transparent_65%),radial-gradient(ellipse_60%_50%_at_20%_80%,rgba(124,58,237,0.10),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-[#EEF2F7] dark:from-[#09090B]/65 dark:via-[#09090B]/50 dark:to-[#09090B]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#EEF2F7]/75 via-[#EEF2F7]/65 to-[#EEF2F7] dark:from-[#09090B]/70 dark:via-[#09090B]/60 dark:to-[#09090B]"
-        />
-        <div aria-hidden="true" className="bg-studio-grid pointer-events-none absolute inset-0" />
-        <div
-          aria-hidden="true"
-          className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+          className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-90"
         />
 
         <motion.div
@@ -339,7 +351,7 @@ export default function Hero({ onSelectSample }) {
         >
           {/* Start Column */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs dark:border-white/10 dark:bg-[#111115] dark:text-slate-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-xs backdrop-blur-md dark:border-white/15 dark:bg-[#13141A]/85 dark:text-slate-200">
               <span className="bg-brand-gradient h-2 w-2 rounded-full" />
               <span>
                 {t({
@@ -362,7 +374,7 @@ export default function Hero({ onSelectSample }) {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-700 dark:text-slate-300">
               {t({
                 en: "Bestryful Soft turns your business into a fast, bilingual digital presence—from $50 starter portfolios to AI e-commerce stores, MERN apps, domains, logos, and promo videos.",
                 ar: "في بيستريفول سوفت نحوّل مشروعك إلى حضور رقمي سريع وثنائي اللغة—من البورتفوليو الشخصي بـ 50$ وحتى المتاجر المدعومة بالذكاء الاصطناعي وتطبيقات الويب اللحظية.",
@@ -382,14 +394,14 @@ export default function Hero({ onSelectSample }) {
                 href={waConsultUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="studio-card inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-900 dark:text-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-900/12 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-900 shadow-xs backdrop-blur-md transition-colors hover:border-[#25D366] dark:border-white/15 dark:bg-[#13141A]/90 dark:text-white"
               >
                 <WhatsappLogo size={19} weight="fill" className="text-[#25D366]" />
                 <span>{t({ en: "Free WhatsApp Consult", ar: "استشارة مجانية عبر واتساب" })}</span>
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium text-slate-600 dark:text-slate-400">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm font-medium text-slate-700 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle size={16} weight="fill" className="text-[#0EA5E9]" />
                 {t({ en: "100% Client Ownership", ar: "ملكية كاملة للموقع والنطاق" })}
