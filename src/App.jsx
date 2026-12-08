@@ -1,5 +1,6 @@
 // src/App.jsx
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
@@ -112,6 +113,7 @@ export default function App() {
             onClose={() => setSelectedSample(null)}
           />
         </div>
+        <Analytics />
       </LanguageProvider>
     </ThemeProvider>
   );
