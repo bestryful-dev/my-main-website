@@ -3,11 +3,11 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
+  ChatCircleDots,
   Check,
   Clock,
   Copy,
   EnvelopeSimple,
-  FileText,
   House,
   Layout,
   MapPin,
@@ -28,7 +28,7 @@ import {
   FOUNDER,
 } from "../data/companyData";
 
-export default function FAQContact() {
+export default function FAQContact({ activeSection = "top", onNavigate }) {
   const { lang, t } = useLanguage();
   const reduceMotion = useReducedMotion();
 
@@ -112,10 +112,25 @@ export default function FAQContact() {
     })
   );
 
+  const mobileNavTab =
+    activeSection === "samples"
+      ? "samples"
+      : activeSection === "pricing" || activeSection === "process"
+      ? "pricing"
+      : activeSection === "contact"
+      ? "contact"
+      : "top";
+
+  const handleDockTap = (e, id) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(id);
+  };
+
   return (
     <footer
       id="contact"
-      className="mx-auto max-w-6xl px-4 pb-28 pt-16 sm:px-6 md:pb-14 sm:pt-24"
+      className="scroll-mt-16 mx-auto max-w-6xl px-4 pb-28 pt-16 sm:px-6 md:pb-14 sm:pt-24"
     >
       <div className="grid gap-12 lg:grid-cols-12">
         {/* FAQ Column */}
@@ -442,25 +457,15 @@ export default function FAQContact() {
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-2.5 sm:flex-col">
+          <div className="flex shrink-0">
             <a
               href={FOUNDER.portfolioUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-xs font-bold text-white transition-colors hover:bg-slate-800 sm:flex-none dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+              className="bg-brand-gradient inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-6 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition-opacity hover:opacity-95 sm:w-auto"
             >
               <span>{t({ en: "Visit My Portfolio", ar: "زيارة البورتفوليو الخاص بي" })}</span>
-              <ArrowUpRight size={15} />
-            </a>
-
-            <a
-              href={FOUNDER.cvUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-900/12 px-5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#2563EB] sm:flex-none dark:border-white/12 dark:text-slate-200"
-            >
-              <FileText size={15} />
-              <span>{t({ en: "View Full CV", ar: "عرض السيرة الذاتية" })}</span>
+              <ArrowUpRight size={16} />
             </a>
           </div>
         </div>
@@ -484,14 +489,6 @@ export default function FAQContact() {
             })}
           </a>
           <a
-            href="/images/cv.html"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#2563EB]"
-          >
-            {t({ en: "Founder CV", ar: "السيرة الذاتية" })}
-          </a>
-          <a
             href={`mailto:${COMPANY.email}`}
             className="inline-flex items-center gap-1 hover:text-[#2563EB]"
           >
@@ -501,41 +498,64 @@ export default function FAQContact() {
         </div>
       </div>
 
-      {/* Wanderly-Style Clean White Bottom App Navigation (Mobile Only) */}
+      {/* Synced & Animated Mobile Bottom App Navigation */}
       <nav
         aria-label={t({ en: "Quick mobile navigation", ar: "شريط التنقل السريع" })}
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-900/10 bg-white/95 px-2 py-1.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-lg md:hidden dark:border-white/10 dark:bg-[#111115]/95"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-900/10 bg-white/95 px-1.5 py-1.5 shadow-[0_-8px_28px_rgba(15,23,42,0.10)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-[#111115]/95"
       >
-        <a
-          href="#top"
-          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]"
-        >
-          <House size={20} weight="fill" />
-          <span>{t({ en: "Home", ar: "الرئيسية" })}</span>
-        </a>
-        <a
-          href="#samples"
-          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-        >
-          <Layout size={20} />
-          <span>{t({ en: "Works", ar: "الأعمال" })}</span>
-        </a>
-        <a
-          href="#pricing"
-          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-        >
-          <Tag size={20} />
-          <span>{t({ en: "Pricing", ar: "الأسعار" })}</span>
-        </a>
-        <a
+        {[
+          { id: "top", href: "#top", icon: House, label: { en: "Home", ar: "الرئيسية" } },
+          { id: "samples", href: "#samples", icon: Layout, label: { en: "Works", ar: "الأعمال" } },
+          { id: "pricing", href: "#pricing", icon: Tag, label: { en: "Prices", ar: "الأسعار" } },
+          { id: "contact", href: "#contact", icon: ChatCircleDots, label: { en: "Contact", ar: "تواصل" } },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = mobileNavTab === tab.id;
+          return (
+            <motion.a
+              key={tab.id}
+              href={tab.href}
+              onClick={(e) => handleDockTap(e, tab.id)}
+              whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+              className={`relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold transition-colors ${
+                isActive
+                  ? "text-[#2563EB] dark:text-[#60A5FA]"
+                  : "text-slate-600 dark:text-slate-400"
+              }`}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="mobile-dock-pill"
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 460, damping: 32 }
+                  }
+                  className="absolute inset-x-1.5 inset-y-0.5 rounded-2xl bg-[#2563EB]/10 dark:bg-[#2563EB]/20"
+                />
+              )}
+              <motion.span
+                animate={reduceMotion ? undefined : { scale: isActive ? 1.08 : 1 }}
+                transition={{ duration: 0.16 }}
+                className="relative z-10"
+              >
+                <Icon size={20} weight={isActive ? "fill" : "regular"} />
+              </motion.span>
+              <span className="relative z-10">{t(tab.label)}</span>
+            </motion.a>
+          );
+        })}
+
+        <motion.a
           href={quickWaUrl}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-[48px] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-[#16A34A] dark:text-[#4ADE80]"
+          whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+          className="flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-[#16A34A] dark:text-[#4ADE80]"
         >
           <WhatsappLogo size={20} weight="fill" />
           <span>{t({ en: "WhatsApp", ar: "واتساب" })}</span>
-        </a>
+        </motion.a>
       </nav>
     </footer>
   );

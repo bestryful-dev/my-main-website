@@ -1,7 +1,7 @@
 // src/components/SampleModal.jsx
 import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText, WhatsappLogo, X } from "@phosphor-icons/react";
+import { ArrowUpRight, WhatsappLogo, X } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { buildWhatsAppLink } from "../data/companyData";
 
@@ -104,18 +104,6 @@ export default function SampleModal({ sample, onClose }) {
                 <WhatsappLogo size={18} weight="fill" />
                 <span>{t({ en: "Order Similar Package", ar: "اطلب باقة مشابهة" })}</span>
               </a>
-
-              {sample.cvUrl && (
-                <a
-                  href={sample.cvUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-900/15 bg-white px-4 text-sm font-semibold text-slate-900 hover:border-[#2563EB] dark:border-white/15 dark:bg-white/5 dark:text-white"
-                >
-                  <FileText size={16} />
-                  <span>{t({ en: "Founder CV", ar: "السيرة الذاتية" })}</span>
-                </a>
-              )}
 
               <a
                 href={sample.liveUrl}

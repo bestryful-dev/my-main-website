@@ -1,22 +1,43 @@
 // src/components/Navbar.jsx
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { Globe, List, Moon, Sun, WhatsappLogo, X } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import { buildWhatsAppLink, COMPANY } from "../data/companyData";
 
 const NAV_ITEMS = [
-  { href: "#services", label: { en: "Services", ar: "الخدمات" } },
-  { href: "#samples", label: { en: "Samples", ar: "نماذج الأعمال" } },
-  { href: "#pricing", label: { en: "Pricing", ar: "الباقات والأسعار" } },
-  { href: "#contact", label: { en: "Contact", ar: "تواصل" } },
+  { id: "services", href: "#services", label: { en: "Services", ar: "الخدمات" } },
+  { id: "samples", href: "#samples", label: { en: "Samples", ar: "نماذج الأعمال" } },
+  { id: "pricing", href: "#pricing", label: { en: "Pricing", ar: "الباقات والأسعار" } },
+  { id: "contact", href: "#contact", label: { en: "Contact", ar: "تواصل" } },
 ];
 
-export default function Navbar() {
+export default function Navbar({ activeSection = "top", onNavigate }) {
   const { lang, toggleLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  const handleLinkClick = (e, id) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(id);
+    setOpen(false);
+  };
 
   const waStartUrl = buildWhatsAppLink(
     t({
@@ -29,7 +50,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-900/10 bg-[#EEF2F7]/95 transition-colors md:bg-[#EEF2F7]/85 md:backdrop-blur-xl dark:border-white/10 dark:bg-[#09090B]/95 md:dark:bg-[#09090B]/80">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand */}
-        <a href="#top" className="inline-flex min-h-[44px] items-center gap-3">
+        <a
+          href="#top"
+          onClick={(e) => handleLinkClick(e, "top")}
+          className="inline-flex min-h-[44px] items-center gap-3"
+        >
           <img
             src="/bestryful-logo.png"
             alt={COMPANY.name}
@@ -45,17 +70,38 @@ export default function Navbar() {
           </span>
         </a>
 
-        {/* Desktop Nav */}
+        {/* Desktop Nav with Smooth Active Pill */}
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="inline-flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
-            >
-              {t(item.label)}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              activeSection === item.id ||
+              (item.id === "pricing" && activeSection === "process");
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.id)}
+                className={`relative inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition-colors ${
+                  isActive
+                    ? "text-[#2563EB] dark:text-[#60A5FA]"
+                    : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="desktop-nav-pill"
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-xl bg-[#2563EB]/10 dark:bg-white/[0.08]"
+                  />
+                )}
+                <span className="relative z-10">{t(item.label)}</span>
+              </a>
+            );
+          })}
         </nav>
 
         {/* Actions */}
@@ -113,16 +159,25 @@ export default function Navbar() {
             className="overflow-hidden border-t border-slate-900/10 bg-[#F7F8FA] px-4 py-3 md:hidden dark:border-white/10 dark:bg-[#07090F]"
           >
             <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-slate-800 hover:bg-slate-900/5 dark:text-slate-100 dark:hover:bg-white/5"
-                >
-                  {t(item.label)}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  activeSection === item.id ||
+                  (item.id === "pricing" && activeSection === "process");
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    className={`inline-flex min-h-[44px] items-center rounded-xl px-3 text-base font-semibold transition-colors ${
+                      isActive
+                        ? "bg-[#2563EB]/10 text-[#2563EB] dark:bg-white/[0.08] dark:text-[#60A5FA]"
+                        : "text-slate-800 hover:bg-slate-900/5 dark:text-slate-100 dark:hover:bg-white/5"
+                    }`}
+                  >
+                    {t(item.label)}
+                  </a>
+                );
+              })}
               <a
                 href={waStartUrl}
                 target="_blank"
@@ -137,6 +192,13 @@ export default function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
+
+      {/* Subtle Scroll Progress Line */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="bg-brand-gradient h-[2px] origin-start"
+      />
     </header>
   );
 }

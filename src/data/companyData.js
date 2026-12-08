@@ -35,8 +35,7 @@ export const FOUNDER = {
     ar: "خريج علوم الحاسوب ومهندس برمجيات متكامل أبني المنتجات الرقمية من الفكرة والتصميم وحتى النشر السحابي—بدمج واجهات React و Next.js مع خوادم Node.js و PHP وقواعد بيانات SQL و MongoDB وأنظمة Socket.IO اللحظية والذكاء الاصطناعي.",
   },
   avatar: "/images/myImage.png",
-  portfolioUrl: "https://mansoor.bestryful.com",
-  cvUrl: "/images/cv.html",
+  portfolioUrl: "https://mansoor-bestryful.vercel.app",
   stack: ["End-to-End Architecture", "Next.js / MERN", "PHP & SQL", "AI & Cloud"],
 };
 
@@ -153,7 +152,7 @@ export const SAMPLES = [
     },
     image: "/images/portfolio-7.png",
     liveUrl: "https://mansoor.bestryful.com",
-    cvUrl: "/images/cv.html",
+    
     summary: {
       en: "Personal engineering portfolio of Mansoor Al-emad, Founder & CEO of Bestryful Soft—featuring 3D interactive cards, smooth motion choreography, and live bilingual case studies.",
       ar: "الموقع الشخصي للمهندس منصور العماد، مؤسس ومدير بيستريفول سوفت؛ يضم بطاقات تفاعلية ثلاثية الأبعاد، تحول سلس بين اللغات والمظهر، وعرضاً متقدماً للأعمال.",

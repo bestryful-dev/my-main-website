@@ -1,10 +1,12 @@
 // src/sections/Samples.jsx
-import { ArrowUpRight, CheckCircle, FileText, Sparkle } from "@phosphor-icons/react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, CheckCircle, Sparkle } from "@phosphor-icons/react";
 import { useLanguage } from "../context/LanguageContext";
 import { SAMPLES } from "../data/companyData";
 
 export default function Samples({ onSelectSample }) {
   const { lang, t } = useLanguage();
+  const reduceMotion = useReducedMotion();
 
   const flagship = SAMPLES.find((item) => item.featured) || SAMPLES[0];
   const others = SAMPLES.filter((item) => item.id !== flagship.id);
@@ -13,7 +15,7 @@ export default function Samples({ onSelectSample }) {
   return (
     <section
       id="samples"
-      className="border-y border-slate-900/10 bg-[#E5EBF3]/65 px-4 py-16 sm:px-6 sm:py-24 dark:border-white/10 dark:bg-white/[0.018]"
+      className="scroll-mt-16 border-y border-slate-900/10 bg-[#E5EBF3]/65 px-4 py-16 sm:px-6 sm:py-24 dark:border-white/10 dark:bg-white/[0.018]"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -40,9 +42,14 @@ export default function Samples({ onSelectSample }) {
 
         {/* MOBILE VIEW (< md): Horizontal Swipeable Project Cards (Inspired by Wanderly) */}
         <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:hidden">
-          {SAMPLES.map((sample) => (
-            <article
+          {SAMPLES.map((sample, idx) => (
+            <motion.article
               key={sample.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.28, delay: idx * 0.04 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.985 }}
               className="studio-card w-[82vw] max-w-[310px] shrink-0 snap-start overflow-hidden rounded-3xl"
             >
               <button
@@ -97,7 +104,7 @@ export default function Samples({ onSelectSample }) {
                   <ArrowUpRight size={14} />
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
@@ -245,17 +252,7 @@ export default function Samples({ onSelectSample }) {
                     {t({ en: "Preview Details", ar: "معاينة التفاصيل" })}
                   </button>
 
-                  {sample.cvUrl && (
-                    <a
-                      href={sample.cvUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-                    >
-                      <FileText size={14} />
-                      <span>{t({ en: "Founder CV", ar: "سيرة المؤسس" })}</span>
-                    </a>
-                  )}
+                  
                 </div>
 
                 <a

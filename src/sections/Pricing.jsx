@@ -16,7 +16,7 @@ export default function Pricing() {
   return (
     <section
       id="pricing"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="scroll-mt-16 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="text-center">
         <p className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">

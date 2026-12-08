@@ -16,7 +16,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="scroll-mt-16 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Sticky Editorial Summary Column */}
